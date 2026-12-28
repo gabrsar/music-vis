@@ -1,0 +1,425 @@
+MILKDROP_PRESET_VERSION=201
+PSVERSION=2
+PSVERSION_WARP=2
+PSVERSION_COMP=2
+[preset00]
+// Harmonic Lissajous II - Equilibrio
+// Original Cantrip preset by escapism_only_please (CC0)
+// MilkDrop 2 - the resting knot glides between three, five and seven lobes.
+// Each spring uses the damped response to a target held over one frame.
+fRating=5.000000
+fGammaAdj=1.000000
+fDecay=0.790000
+fVideoEchoZoom=1.000000
+fVideoEchoAlpha=0.000000
+nVideoEchoOrientation=0
+nWaveMode=0
+bAdditiveWaves=0
+bWaveDots=0
+bWaveThick=0
+bModWaveAlphaByVolume=0
+bMaximizeWaveColor=0
+bTexWrap=0
+bDarkenCenter=0
+bRedBlueStereo=0
+bBrighten=0
+bDarken=0
+bSolarize=0
+bInvert=0
+fWaveAlpha=0.000000
+fWaveScale=1.000000
+fWaveSmoothing=0.500000
+fWaveParam=0.000000
+fWarpAnimSpeed=1.000000
+fWarpScale=1.000000
+fZoomExponent=1.000000
+fShader=0.000000
+zoom=1.000000
+rot=0.000000
+cx=0.500000
+cy=0.500000
+dx=0.000000
+dy=0.000000
+warp=0.000000
+sx=1.000000
+sy=1.000000
+wave_r=0.000000
+wave_g=0.000000
+wave_b=0.000000
+wave_x=0.500000
+wave_y=0.500000
+ob_size=0.000000
+ob_a=0.000000
+ib_size=0.000000
+ib_a=0.000000
+mv_x=0.000000
+mv_y=0.000000
+mv_a=0.000000
+b1n=0.000000
+b2n=0.000000
+b3n=0.000000
+b1x=1.000000
+b2x=1.000000
+b3x=1.000000
+b1ed=0.000000
+per_frame_init_1=age=0; drive=0; bodyenv=0; spark=0; travel=0;
+per_frame_init_2=music=1; hit=0; lowavg=1; midavg=1; active=0;
+per_frame_init_3=openamt=0; openvel=0; twist=0; twistvel=0; fold=0; foldvel=0;
+per_frame_init_4=swirl=0; morph=0; morphsec=10;
+per_frame_1=dt=min(0.05,1/max(1,fps));
+per_frame_2=signal=min(bass,abs(bass-1))+min(mid,abs(mid-1))+min(treb,abs(treb-1));
+per_frame_3=gate=music*above(bass+mid+treb,0.01)*above(signal,0.0001);
+per_frame_4=active=active+(gate-active)*(1-exp(-5*dt));
+per_frame_5=lowavg=lowavg+(bass-lowavg)*(1-exp(-3.2*dt));
+per_frame_6=kick=max(0,bass-max(0.38,lowavg));
+per_frame_7=attack=max(0,bass-bass_att);
+per_frame_8=hit=max(hit*exp(-7.5*dt),gate*min(1,0.90*kick+1.25*attack));
+per_frame_9=drive=drive+(hit-drive)*(1-exp(-42*dt));
+per_frame_10=midavg=midavg+(mid-midavg)*(1-exp(-2.8*dt));
+per_frame_11=voice=min(1,max(0,0.82*(mid-midavg)+0.70*(mid-mid_att)+0.12*(mid_att-0.9)));
+per_frame_12=bodyenv=max(gate*voice,bodyenv*exp(-6*dt));
+per_frame_13=shine=min(1,1.32*max(0,treb-treb_att)+0.22*max(0,treb-1.05));
+per_frame_14=spark=max(spark*exp(-12*dt),gate*shine);
+per_frame_15=age=age+dt*(0.20+0.42*active+0.65*drive+0.54*bodyenv);
+per_frame_16=travel=travel+dt*(0.12+0.22*active+1.33*drive+0.28*spark);
+per_frame_17=swirl=swirl+dt*(0.45+2.3*active+2.8*drive);
+per_frame_18=q1=age; q2=drive; q3=bodyenv; q4=spark;
+per_frame_19=springdt=dt*(0.54+0.46*min(1,1.65*max(hit,bodyenv)));
+per_frame_20=goal=drive;
+per_frame_21=diff=openamt-goal; env=exp(-5.2*springdt);
+per_frame_22=cc=cos(12.5*springdt); ss=sin(12.5*springdt)/12.5;
+per_frame_23=openamt=goal+env*(diff*cc+(openvel+5.2*diff)*ss);
+per_frame_24=openvel=env*(openvel*cc-(5.2*openvel+183.29000*diff)*ss);
+per_frame_25=goal=drive*cos(1.47*age)+0.66*bodyenv*sin(2.3*age);
+per_frame_26=diff=twist-goal; env=exp(-3.55*springdt);
+per_frame_27=cc=cos(7.4*springdt); ss=sin(7.4*springdt)/7.4;
+per_frame_28=twist=goal+env*(diff*cc+(twistvel+3.55*diff)*ss);
+per_frame_29=twistvel=env*(twistvel*cc-(3.55*twistvel+67.36250*diff)*ss);
+per_frame_30=goal=0.85*bodyenv+0.27*spark;
+per_frame_31=diff=fold-goal; env=exp(-4.5*springdt);
+per_frame_32=cc=cos(10.2*springdt); ss=sin(10.2*springdt)/10.2;
+per_frame_33=fold=goal+env*(diff*cc+(foldvel+4.5*diff)*ss);
+per_frame_34=foldvel=env*(foldvel*cc-(4.5*foldvel+124.29000*diff)*ss);
+per_frame_35=q5=openamt; q6=twist; q7=fold;
+per_frame_36=q8=sin(1.38*age)*fold;
+per_frame_37=q9=cos(1.61*age)*openamt;
+per_frame_38=q10=0.29*twist;
+per_frame_39=q11=abs(openamt)+0.70*abs(fold)+0.45*abs(twist);
+per_frame_40=azimuth=0.47*twist+0.16*q8; tilt=0.32*q9-0.23*fold;
+per_frame_41=q12=sin(azimuth); q13=cos(azimuth); q14=sin(tilt); q15=cos(tilt);
+per_frame_42=q16=3.35; q17=0; q18=3.18;
+per_frame_43=q19=travel; q20=1+0.155*openamt+0.058*drive;
+per_frame_44=q21=1/max(1,max(aspectx,aspecty));
+per_frame_45=q25=active;
+per_frame_46=q26=0.066+0.037*min(1,q11)+0.013*drive;
+per_frame_47=decay=exp(-dt/q26); q24=decay;
+per_frame_48=q23=min(1,0.48+1.7*(1-decay))*(0.505+0.18*min(1,q11)+0.31*drive+0.095*bodyenv);
+per_frame_49=q27=0.091*openamt+0.065*fold;
+per_frame_50=q28=swirl;
+per_frame_51=morph=morph+dt/morphsec;
+per_frame_52=morph=morph-3*int(morph/3);
+per_frame_53=section=int(morph);
+per_frame_54=u=max(0,min(1,(morph-section-0.07)/0.86));
+per_frame_55=mixamt=u*u*(3-2*u);
+per_frame_56=q29=equal(section,0)*(1-mixamt)+equal(section,2)*mixamt;
+per_frame_57=q30=equal(section,1)*(1-mixamt)+equal(section,0)*mixamt;
+per_frame_58=q31=1-q29-q30;
+per_frame_59=q32=1+0.36*mixamt*(1-mixamt);
+wavecode_0_enabled=1
+wavecode_0_samples=512
+wavecode_0_sep=0
+wavecode_0_bSpectrum=0
+wavecode_0_bUseDots=0
+wavecode_0_bDrawThick=1
+wavecode_0_bAdditive=1
+wavecode_0_scaling=1.000000
+wavecode_0_smoothing=0.500000
+wavecode_0_r=1
+wavecode_0_g=1
+wavecode_0_b=1
+wavecode_0_a=1
+wave_0_init1=t1=0;
+wave_0_per_frame1=t1=0;
+wave_0_per_point1=lane=t1;
+wave_0_per_point2=side=2*above(sample,0.5)-1;
+wave_0_per_point3=pos=min(1,(1-abs(sample*2-1))*511/510);
+wave_0_per_point4=s=6.2831853*pos;
+wave_0_per_point5=seed=0.5+0.5*sin(7*s+lane*2.1+side);
+wave_0_per_point6=tube=6*s+lane*2.0943951;
+wave_0_per_point7=spread=side*(0.013+0.009*seed+0.024*abs(q7))*min(1,45*min(pos,1-pos));
+wave_0_per_point8=amber=equal(lane,1); violet=equal(lane,2);
+wave_0_per_point9=lp=lane*2.0943951;
+wave_0_per_point10=braid=3*s+lp;
+wave_0_per_point11=offset=0.073+0.23*q5+0.13*q7;
+wave_0_per_point12=p=s+0.055*q6*sin(3*s+lp)+0.075*q8*cos(2*s-lp);
+wave_0_per_point13=petal=2*p+q10+0.17*q7*sin(3*s+lp);
+wave_0_per_point14=h3=3*p; h5=5*p;
+wave_0_per_point15=xx=1.06*sin(petal)+q32*(0.53*q29*sin(p)+0.50*q30*sin(h3)+0.46*q31*sin(h5));
+wave_0_per_point16=yy=-1.06*cos(petal)+q32*(0.53*q29*cos(p)+0.50*q30*cos(h3)+0.46*q31*cos(h5));
+wave_0_per_point17=zz=-0.59*(q29*sin(h3)+q30*sin(h5)+q31*sin(7*p))+0.25*q6*cos(2*p+lp);
+wave_0_per_point18=xx=xx+offset*cos(braid)*sin(2*s)+0.22*q7*sin(5*s+lp);
+wave_0_per_point19=yy=yy-offset*cos(braid)*cos(2*s)+0.20*q9*cos(4*s-lp);
+wave_0_per_point20=zz=zz+1.55*offset*sin(braid)+0.17*q7*cos(6*s);
+wave_0_per_point21=ls=1+0.055*q6*(lane-1);
+wave_0_per_point22=spread=spread*(1+0.45*violet);
+wave_0_per_point23=xx=q20*(ls*xx+spread*cos(tube));
+wave_0_per_point24=yy=q20*(ls*yy+spread*sin(tube)*cos(tube));
+wave_0_per_point25=zz=q20*(ls*zz+spread*sin(tube)*sin(tube));
+wave_0_per_point26=across=xx*q13-zz*q12;
+wave_0_per_point27=along=xx*q12+zz*q13;
+wave_0_per_point28=high=(yy-q17)*q15-along*q14;
+wave_0_per_point29=depth=q16-along*q15-(yy-q17)*q14;
+wave_0_per_point30=focal=0.87/max(1.55,depth);
+wave_0_per_point31=radius=focal*sqrt(across*across+high*high);
+wave_0_per_point32=excess=max(0,radius-0.35);
+wave_0_per_point33=ringrad=radius-excess*excess/(0.126+excess);
+wave_0_per_point34=lens=focal*ringrad/max(0.00001,radius);
+wave_0_per_point35=hx=across*lens; hy=high*lens;
+wave_0_per_point36=bend=q10+q27*(sin(19*ringrad-q28)+0.42*sin(11*hx-8*hy+0.61*q28));
+wave_0_per_point37=bc=cos(bend); bs=sin(bend);
+wave_0_per_point38=x=0.5+q21*(hx*bc-hy*bs);
+wave_0_per_point39=y=0.5+q21*(hy*bc+hx*bs);
+wave_0_per_point40=haze=max(0,min(1,(depth-q18+0.95)/2.5));
+wave_0_per_point41=light=1.12-0.92*haze*haze*(3-2*haze);
+wave_0_per_point42=edge=1;
+wave_0_per_point43=hue=6.2831853*(0.042*q1+0.08*sin(s)+0.18*sqrt(xx*xx+yy*yy+zz*zz));
+wave_0_per_point44=flow=s-(1-2*amber)*q19;
+wave_0_per_point45=phase=0.5+0.5*sin(4*flow+lane+0.6*side);
+wave_0_per_point46=crest=pow(0.5+0.5*cos(11*flow+2*lane),5);
+wave_0_per_point47=glint=(0.04+0.25*q4)*crest;
+wave_0_per_point48=a=edge*light*q23*(0.265+0.11*seed+(0.10+0.26*q4)*crest+0.074*side);
+wave_0_per_point49=cr=if(amber,0.95+0.05*phase,if(violet,0.28+0.60*phase,0.02+0.04*phase));
+wave_0_per_point50=cg=if(amber,0.14+0.58*phase,if(violet,0.08+0.24*phase,0.28+0.70*phase));
+wave_0_per_point51=cb=if(amber,0.22-0.04*phase,if(violet,0.92+0.06*phase,0.82+0.10*phase));
+wave_0_per_point52=r=min(1,0.77*cr+0.23*(0.52+0.48*cos(hue))+glint);
+wave_0_per_point53=g=min(1,0.77*cg+0.23*(0.52+0.48*cos(hue+2.07345))+glint);
+wave_0_per_point54=b=min(1,0.77*cb+0.23*(0.52+0.48*cos(hue+4.20973))+glint);
+wave_0_per_point55=a=min(1,a);
+wavecode_1_enabled=1
+wavecode_1_samples=512
+wavecode_1_sep=0
+wavecode_1_bSpectrum=0
+wavecode_1_bUseDots=0
+wavecode_1_bDrawThick=1
+wavecode_1_bAdditive=1
+wavecode_1_scaling=1.000000
+wavecode_1_smoothing=0.500000
+wavecode_1_r=1
+wavecode_1_g=1
+wavecode_1_b=1
+wavecode_1_a=1
+wave_1_init1=t1=0;
+wave_1_per_frame1=t1=1;
+wave_1_per_point1=lane=t1;
+wave_1_per_point2=side=2*above(sample,0.5)-1;
+wave_1_per_point3=pos=min(1,(1-abs(sample*2-1))*511/510);
+wave_1_per_point4=s=6.2831853*pos;
+wave_1_per_point5=seed=0.5+0.5*sin(7*s+lane*2.1+side);
+wave_1_per_point6=tube=6*s+lane*2.0943951;
+wave_1_per_point7=spread=side*(0.013+0.009*seed+0.024*abs(q7))*min(1,45*min(pos,1-pos));
+wave_1_per_point8=amber=equal(lane,1); violet=equal(lane,2);
+wave_1_per_point9=lp=lane*2.0943951;
+wave_1_per_point10=braid=3*s+lp;
+wave_1_per_point11=offset=0.073+0.23*q5+0.13*q7;
+wave_1_per_point12=p=s+0.055*q6*sin(3*s+lp)+0.075*q8*cos(2*s-lp);
+wave_1_per_point13=petal=2*p+q10+0.17*q7*sin(3*s+lp);
+wave_1_per_point14=h3=3*p; h5=5*p;
+wave_1_per_point15=xx=1.06*sin(petal)+q32*(0.53*q29*sin(p)+0.50*q30*sin(h3)+0.46*q31*sin(h5));
+wave_1_per_point16=yy=-1.06*cos(petal)+q32*(0.53*q29*cos(p)+0.50*q30*cos(h3)+0.46*q31*cos(h5));
+wave_1_per_point17=zz=-0.59*(q29*sin(h3)+q30*sin(h5)+q31*sin(7*p))+0.25*q6*cos(2*p+lp);
+wave_1_per_point18=xx=xx+offset*cos(braid)*sin(2*s)+0.22*q7*sin(5*s+lp);
+wave_1_per_point19=yy=yy-offset*cos(braid)*cos(2*s)+0.20*q9*cos(4*s-lp);
+wave_1_per_point20=zz=zz+1.55*offset*sin(braid)+0.17*q7*cos(6*s);
+wave_1_per_point21=ls=1+0.055*q6*(lane-1);
+wave_1_per_point22=spread=spread*(1+0.45*violet);
+wave_1_per_point23=xx=q20*(ls*xx+spread*cos(tube));
+wave_1_per_point24=yy=q20*(ls*yy+spread*sin(tube)*cos(tube));
+wave_1_per_point25=zz=q20*(ls*zz+spread*sin(tube)*sin(tube));
+wave_1_per_point26=across=xx*q13-zz*q12;
+wave_1_per_point27=along=xx*q12+zz*q13;
+wave_1_per_point28=high=(yy-q17)*q15-along*q14;
+wave_1_per_point29=depth=q16-along*q15-(yy-q17)*q14;
+wave_1_per_point30=focal=0.87/max(1.55,depth);
+wave_1_per_point31=radius=focal*sqrt(across*across+high*high);
+wave_1_per_point32=excess=max(0,radius-0.35);
+wave_1_per_point33=ringrad=radius-excess*excess/(0.126+excess);
+wave_1_per_point34=lens=focal*ringrad/max(0.00001,radius);
+wave_1_per_point35=hx=across*lens; hy=high*lens;
+wave_1_per_point36=bend=q10+q27*(sin(19*ringrad-q28)+0.42*sin(11*hx-8*hy+0.61*q28));
+wave_1_per_point37=bc=cos(bend); bs=sin(bend);
+wave_1_per_point38=x=0.5+q21*(hx*bc-hy*bs);
+wave_1_per_point39=y=0.5+q21*(hy*bc+hx*bs);
+wave_1_per_point40=haze=max(0,min(1,(depth-q18+0.95)/2.5));
+wave_1_per_point41=light=1.12-0.92*haze*haze*(3-2*haze);
+wave_1_per_point42=edge=1;
+wave_1_per_point43=hue=6.2831853*(0.042*q1+0.08*sin(s)+0.18*sqrt(xx*xx+yy*yy+zz*zz));
+wave_1_per_point44=flow=s-(1-2*amber)*q19;
+wave_1_per_point45=phase=0.5+0.5*sin(4*flow+lane+0.6*side);
+wave_1_per_point46=crest=pow(0.5+0.5*cos(11*flow+2*lane),5);
+wave_1_per_point47=glint=(0.04+0.25*q4)*crest;
+wave_1_per_point48=a=edge*light*q23*(0.265+0.11*seed+(0.10+0.26*q4)*crest+0.074*side);
+wave_1_per_point49=cr=if(amber,0.95+0.05*phase,if(violet,0.28+0.60*phase,0.02+0.04*phase));
+wave_1_per_point50=cg=if(amber,0.14+0.58*phase,if(violet,0.08+0.24*phase,0.28+0.70*phase));
+wave_1_per_point51=cb=if(amber,0.22-0.04*phase,if(violet,0.92+0.06*phase,0.82+0.10*phase));
+wave_1_per_point52=r=min(1,0.77*cr+0.23*(0.52+0.48*cos(hue))+glint);
+wave_1_per_point53=g=min(1,0.77*cg+0.23*(0.52+0.48*cos(hue+2.07345))+glint);
+wave_1_per_point54=b=min(1,0.77*cb+0.23*(0.52+0.48*cos(hue+4.20973))+glint);
+wave_1_per_point55=a=min(1,a);
+wavecode_2_enabled=1
+wavecode_2_samples=512
+wavecode_2_sep=0
+wavecode_2_bSpectrum=0
+wavecode_2_bUseDots=0
+wavecode_2_bDrawThick=1
+wavecode_2_bAdditive=1
+wavecode_2_scaling=1.000000
+wavecode_2_smoothing=0.500000
+wavecode_2_r=1
+wavecode_2_g=1
+wavecode_2_b=1
+wavecode_2_a=1
+wave_2_init1=t1=0;
+wave_2_per_frame1=t1=2;
+wave_2_per_point1=lane=t1;
+wave_2_per_point2=side=2*above(sample,0.5)-1;
+wave_2_per_point3=pos=min(1,(1-abs(sample*2-1))*511/510);
+wave_2_per_point4=s=6.2831853*pos;
+wave_2_per_point5=seed=0.5+0.5*sin(7*s+lane*2.1+side);
+wave_2_per_point6=tube=6*s+lane*2.0943951;
+wave_2_per_point7=spread=side*(0.013+0.009*seed+0.024*abs(q7))*min(1,45*min(pos,1-pos));
+wave_2_per_point8=amber=equal(lane,1); violet=equal(lane,2);
+wave_2_per_point9=lp=lane*2.0943951;
+wave_2_per_point10=braid=3*s+lp;
+wave_2_per_point11=offset=0.073+0.23*q5+0.13*q7;
+wave_2_per_point12=p=s+0.055*q6*sin(3*s+lp)+0.075*q8*cos(2*s-lp);
+wave_2_per_point13=petal=2*p+q10+0.17*q7*sin(3*s+lp);
+wave_2_per_point14=h3=3*p; h5=5*p;
+wave_2_per_point15=xx=1.06*sin(petal)+q32*(0.53*q29*sin(p)+0.50*q30*sin(h3)+0.46*q31*sin(h5));
+wave_2_per_point16=yy=-1.06*cos(petal)+q32*(0.53*q29*cos(p)+0.50*q30*cos(h3)+0.46*q31*cos(h5));
+wave_2_per_point17=zz=-0.59*(q29*sin(h3)+q30*sin(h5)+q31*sin(7*p))+0.25*q6*cos(2*p+lp);
+wave_2_per_point18=xx=xx+offset*cos(braid)*sin(2*s)+0.22*q7*sin(5*s+lp);
+wave_2_per_point19=yy=yy-offset*cos(braid)*cos(2*s)+0.20*q9*cos(4*s-lp);
+wave_2_per_point20=zz=zz+1.55*offset*sin(braid)+0.17*q7*cos(6*s);
+wave_2_per_point21=ls=1+0.055*q6*(lane-1);
+wave_2_per_point22=spread=spread*(1+0.45*violet);
+wave_2_per_point23=xx=q20*(ls*xx+spread*cos(tube));
+wave_2_per_point24=yy=q20*(ls*yy+spread*sin(tube)*cos(tube));
+wave_2_per_point25=zz=q20*(ls*zz+spread*sin(tube)*sin(tube));
+wave_2_per_point26=across=xx*q13-zz*q12;
+wave_2_per_point27=along=xx*q12+zz*q13;
+wave_2_per_point28=high=(yy-q17)*q15-along*q14;
+wave_2_per_point29=depth=q16-along*q15-(yy-q17)*q14;
+wave_2_per_point30=focal=0.87/max(1.55,depth);
+wave_2_per_point31=radius=focal*sqrt(across*across+high*high);
+wave_2_per_point32=excess=max(0,radius-0.35);
+wave_2_per_point33=ringrad=radius-excess*excess/(0.126+excess);
+wave_2_per_point34=lens=focal*ringrad/max(0.00001,radius);
+wave_2_per_point35=hx=across*lens; hy=high*lens;
+wave_2_per_point36=bend=q10+q27*(sin(19*ringrad-q28)+0.42*sin(11*hx-8*hy+0.61*q28));
+wave_2_per_point37=bc=cos(bend); bs=sin(bend);
+wave_2_per_point38=x=0.5+q21*(hx*bc-hy*bs);
+wave_2_per_point39=y=0.5+q21*(hy*bc+hx*bs);
+wave_2_per_point40=haze=max(0,min(1,(depth-q18+0.95)/2.5));
+wave_2_per_point41=light=1.12-0.92*haze*haze*(3-2*haze);
+wave_2_per_point42=edge=1;
+wave_2_per_point43=hue=6.2831853*(0.042*q1+0.08*sin(s)+0.18*sqrt(xx*xx+yy*yy+zz*zz));
+wave_2_per_point44=flow=s-(1-2*amber)*q19;
+wave_2_per_point45=phase=0.5+0.5*sin(4*flow+lane+0.6*side);
+wave_2_per_point46=crest=pow(0.5+0.5*cos(11*flow+2*lane),5);
+wave_2_per_point47=glint=(0.04+0.25*q4)*crest;
+wave_2_per_point48=a=edge*light*q23*(0.265+0.11*seed+(0.10+0.26*q4)*crest+0.074*side);
+wave_2_per_point49=cr=if(amber,0.95+0.05*phase,if(violet,0.28+0.60*phase,0.02+0.04*phase));
+wave_2_per_point50=cg=if(amber,0.14+0.58*phase,if(violet,0.08+0.24*phase,0.28+0.70*phase));
+wave_2_per_point51=cb=if(amber,0.22-0.04*phase,if(violet,0.92+0.06*phase,0.82+0.10*phase));
+wave_2_per_point52=r=min(1,0.77*cr+0.23*(0.52+0.48*cos(hue))+glint);
+wave_2_per_point53=g=min(1,0.77*cg+0.23*(0.52+0.48*cos(hue+2.07345))+glint);
+wave_2_per_point54=b=min(1,0.77*cb+0.23*(0.52+0.48*cos(hue+4.20973))+glint);
+wave_2_per_point55=a=min(1,a);
+wavecode_3_enabled=1
+wavecode_3_samples=512
+wavecode_3_sep=0
+wavecode_3_bSpectrum=0
+wavecode_3_bUseDots=1
+wavecode_3_bDrawThick=1
+wavecode_3_bAdditive=1
+wavecode_3_scaling=1.000000
+wavecode_3_smoothing=0.500000
+wavecode_3_r=1
+wavecode_3_g=1
+wavecode_3_b=1
+wavecode_3_a=1
+wave_3_init1=t1=0;
+wave_3_per_frame1=t1=3;
+wave_3_per_point1=pid=int(511*sample+0.5);
+wave_3_per_point2=lane=pid-3*int(pid/3);
+wave_3_per_point3=tmp=pid*0.618033989+0.419; seed=tmp-int(tmp);
+wave_3_per_point4=tmp=pid*0.754877666+0.17; grain=tmp-int(tmp);
+wave_3_per_point5=tmp=grain+1000+(1-2*equal(lane,1))*q19*(0.72+0.56*seed)/6.2831853;
+wave_3_per_point6=pos=tmp-int(tmp); s=6.2831853*pos;
+wave_3_per_point7=tube=2*s+0.6*q1+pid*2.399963;
+wave_3_per_point8=spread=0.018+0.035*q3+(0.045+0.17*q4)*seed*seed*seed;
+wave_3_per_point9=amber=equal(lane,1); violet=equal(lane,2);
+wave_3_per_point10=lp=lane*2.0943951;
+wave_3_per_point11=braid=3*s+lp;
+wave_3_per_point12=offset=0.073+0.23*q5+0.13*q7;
+wave_3_per_point13=p=s+0.055*q6*sin(3*s+lp)+0.075*q8*cos(2*s-lp);
+wave_3_per_point14=petal=2*p+q10+0.17*q7*sin(3*s+lp);
+wave_3_per_point15=h3=3*p; h5=5*p;
+wave_3_per_point16=xx=1.06*sin(petal)+q32*(0.53*q29*sin(p)+0.50*q30*sin(h3)+0.46*q31*sin(h5));
+wave_3_per_point17=yy=-1.06*cos(petal)+q32*(0.53*q29*cos(p)+0.50*q30*cos(h3)+0.46*q31*cos(h5));
+wave_3_per_point18=zz=-0.59*(q29*sin(h3)+q30*sin(h5)+q31*sin(7*p))+0.25*q6*cos(2*p+lp);
+wave_3_per_point19=xx=xx+offset*cos(braid)*sin(2*s)+0.22*q7*sin(5*s+lp);
+wave_3_per_point20=yy=yy-offset*cos(braid)*cos(2*s)+0.20*q9*cos(4*s-lp);
+wave_3_per_point21=zz=zz+1.55*offset*sin(braid)+0.17*q7*cos(6*s);
+wave_3_per_point22=ls=1+0.055*q6*(lane-1);
+wave_3_per_point23=spread=spread*(1+0.45*violet);
+wave_3_per_point24=xx=q20*(ls*xx+spread*cos(tube));
+wave_3_per_point25=yy=q20*(ls*yy+spread*sin(tube)*cos(tube));
+wave_3_per_point26=zz=q20*(ls*zz+spread*sin(tube)*sin(tube));
+wave_3_per_point27=across=xx*q13-zz*q12;
+wave_3_per_point28=along=xx*q12+zz*q13;
+wave_3_per_point29=high=(yy-q17)*q15-along*q14;
+wave_3_per_point30=depth=q16-along*q15-(yy-q17)*q14;
+wave_3_per_point31=focal=0.87/max(1.55,depth);
+wave_3_per_point32=radius=focal*sqrt(across*across+high*high);
+wave_3_per_point33=excess=max(0,radius-0.35);
+wave_3_per_point34=ringrad=radius-excess*excess/(0.126+excess);
+wave_3_per_point35=lens=focal*ringrad/max(0.00001,radius);
+wave_3_per_point36=hx=across*lens; hy=high*lens;
+wave_3_per_point37=bend=q10+q27*(sin(19*ringrad-q28)+0.42*sin(11*hx-8*hy+0.61*q28));
+wave_3_per_point38=bc=cos(bend); bs=sin(bend);
+wave_3_per_point39=x=0.5+q21*(hx*bc-hy*bs);
+wave_3_per_point40=y=0.5+q21*(hy*bc+hx*bs);
+wave_3_per_point41=haze=max(0,min(1,(depth-q18+0.95)/2.5));
+wave_3_per_point42=light=1.12-0.92*haze*haze*(3-2*haze);
+wave_3_per_point43=edge=1;
+wave_3_per_point44=hue=6.2831853*(0.042*q1+0.08*sin(s)+0.18*sqrt(xx*xx+yy*yy+zz*zz));
+wave_3_per_point45=phase=seed;
+wave_3_per_point46=flicker=pow(0.5+0.5*sin(5.2*q1+117*seed),4);
+wave_3_per_point47=glint=0.18*flicker*q25+q4*(0.20+1.3*flicker);
+wave_3_per_point48=a=edge*light*(0.105+0.055*q25+0.085*seed+glint+0.55*q4*seed);
+wave_3_per_point49=cr=if(amber,0.95+0.05*phase,if(violet,0.28+0.60*phase,0.02+0.04*phase));
+wave_3_per_point50=cg=if(amber,0.14+0.58*phase,if(violet,0.08+0.24*phase,0.28+0.70*phase));
+wave_3_per_point51=cb=if(amber,0.22-0.04*phase,if(violet,0.92+0.06*phase,0.82+0.10*phase));
+wave_3_per_point52=r=min(1,0.77*cr+0.23*(0.52+0.48*cos(hue))+glint);
+wave_3_per_point53=g=min(1,0.77*cg+0.23*(0.52+0.48*cos(hue+2.07345))+glint);
+wave_3_per_point54=b=min(1,0.77*cb+0.23*(0.52+0.48*cos(hue+4.20973))+glint);
+wave_3_per_point55=a=min(1,a);
+warp_1=`shader_body
+warp_2=`{
+warp_3=`    ret = tex2D(sampler_main,uv).rgb * q24;
+warp_4=`    ret -= 0.003;
+warp_5=`}
+comp_1=`shader_body
+comp_2=`{
+comp_3=`    float3 core = tex2D(sampler_main,uv).rgb;
+comp_4=`    float3 halo = tex2D(sampler_blur1,uv).rgb;
+comp_5=`    halo += 1.2 * tex2D(sampler_blur2,uv).rgb;
+comp_6=`    float3 ink = 1.18 * core;
+comp_7=`    ink += 0.64 * halo;
+comp_8=`    ink *= 0.86 + 0.29 * q2;
+comp_9=`    float2 xy = uv - 0.5;
+comp_10=`    float3 sky = float3(0.009,0.016,0.052) * exp(-6.0 * dot(xy,xy));
+comp_11=`    sky += float3(0.002,0.003,0.012);
+comp_12=`    ret = sky + ink / (1.0 + 0.42 * ink);
+comp_13=`}
