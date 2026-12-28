@@ -4,7 +4,9 @@ PSVERSION_WARP=2
 PSVERSION_COMP=2
 [preset00]
 // Harmonic Lissajous II - Equilibrio
-// Original Cantrip preset by escapism_only_please (CC0)
+// Based on "Harmonic Lissajous Attractor" for the Cantrip music visualizer.
+// Original .trip by u/escapism_only_please, released under CC0 on r/milkdrop.
+// https://www.reddit.com/r/milkdrop/comments/1yvvymu/harmonic_lissajous_attractor_trip_for_cantrip/
 // MilkDrop 2 - the resting knot glides between three, five and seven lobes.
 // Each spring uses the damped response to a target held over one frame.
 fRating=5.000000

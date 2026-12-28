@@ -14,6 +14,6 @@ A forma de repouso passa por três, cinco e sete lóbulos em um ciclo de cerca d
 
 Baixe o arquivo `.milk` desejado usando **Download raw file** no GitHub. Arraste-o para o palco do PutsPuts ou coloque-o na pasta de presets do MilkDrop 2. Selecione o preset e reproduza uma música.
 
-## Origem
+## Créditos
 
-Adaptações de *Harmonic Lissajous Attractor*, preset original para Cantrip de [u/escapism_only_please](https://www.reddit.com/user/escapism_only_please/), disponibilizado sob CC0.
+Os dois presets são adaptações para MilkDrop 2 de [*Harmonic Lissajous Attractor*](https://www.reddit.com/r/milkdrop/comments/1yvvymu/harmonic_lissajous_attractor_trip_for_cantrip/), de [u/escapism_only_please](https://www.reddit.com/user/escapism_only_please/). O autor publicou o código do arquivo `.trip` original para Cantrip nos comentários do r/milkdrop e o disponibilizou sob CC0.
